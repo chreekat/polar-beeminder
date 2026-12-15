@@ -1,0 +1,43 @@
+cabal-version:      3.14
+name:               polar-beeminder
+version:            0.1.0.0
+synopsis:           Post early nights from Polar sleep data to a Beeminder goal
+license:            BSD-3-Clause
+build-type:         Simple
+
+common shared
+    default-language:   GHC2024
+    default-extensions: OverloadedRecordDot
+    ghc-options:        -Wall
+    build-depends:
+        -- GHC2024 needs GHC 9.10.
+        , base >=4.20 && <5
+        , aeson >=2.0
+        , time >=1.9
+
+library
+    import:           shared
+    hs-source-dirs:   src
+    exposed-modules:  PolarBeeminder
+
+executable polar-beeminder
+    import:           shared
+    main-is:          Main.hs
+    hs-source-dirs:   app
+    ghc-options:      -O
+    build-depends:
+        , polar-beeminder
+        , bytestring
+        , http-conduit >=2.3
+
+test-suite tests
+    import:           shared
+    type:             exitcode-stdio-1.0
+    main-is:          Main.hs
+    hs-source-dirs:   test
+    build-depends:
+        , polar-beeminder
+        , QuickCheck ^>=2.16.0.0
+        , tasty ^>=1.5.4
+        , tasty-hunit ^>=0.10.2
+        , tasty-quickcheck ^>=0.11.1
