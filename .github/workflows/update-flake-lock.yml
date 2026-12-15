@@ -1,0 +1,24 @@
+name: update-flake-lock
+
+on:
+  schedule:
+    - cron: '0 6 1 * *'
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: nixbuild/nix-quick-install-action@e0ea8f6061c766e5c1d927cea8be769a1c5108a9 # v36
+
+      # Needs "Allow GitHub Actions to create and approve pull requests" in the repository's Actions settings.
+      # Opened with the workflow's token, the pull request starts no CI: close and reopen it to run ci.yml.
+      - uses: DeterminateSystems/update-flake-lock@da03c0f078bc4b2c37ee4f7e072d34bf8f188bb3 # v29
+        with:
+          commit-msg: Update flake.lock
+          pr-title: Update flake.lock
