@@ -7,10 +7,9 @@ the actual sleep time in the comment.
 ## How days line up
 
 Polar dates a night by the morning you wake up, and only has it after your
-watch syncs. So set the Beeminder goal's deadline to **noon** (an "earlybird"
-deadline). Beeminder's day *Thursday* then runs from Wednesday noon to Thursday
-noon, and Wednesday night's sleep lands in it with daystamp Thursday. The
-timer checks every half hour from 05:00 to 11:30.
+watch syncs. Wednesday night's sleep therefore lands on Beeminder's Thursday,
+and with the default midnight deadline you have all of Thursday to sync. The
+timer checks every half hour, around the clock.
 
 Every datapoint uses requestid `polarYYYYMMDD`, so reruns are no-ops and a
 night that Polar later revises updates the existing datapoint rather than
@@ -18,9 +17,8 @@ adding a second one.
 
 ## Setup
 
-1. **Beeminder:** create a do-more goal (e.g. `bedtime`, rate 5/week) and set
-   its deadline to 12:00 under Settings → Reminders. Copy your auth token
-   from <https://www.beeminder.com/api/v1/auth_token.json>.
+1. **Beeminder:** create a do-more goal (e.g. `bedtime`, rate 5/week). Copy
+   your auth token from <https://www.beeminder.com/api/v1/auth_token.json>.
 2. **Polar:** create an AccessLink client at <https://admin.polaraccesslink.com>,
    then run `polar-auth.sh` (instructions inside) to get a token and register
    yourself. Polar's docs disagree about whether tokens expire (they say "never" in one place and show about a year
@@ -51,7 +49,7 @@ adding a second one.
 | `LOOKBACK_DAYS` / `lookbackDays` | `3` | ignore nights older than this |
 | `BEEMINDER_USER` / `user` | `me` | Beeminder username |
 | `DRY_RUN` | unset | log instead of posting |
-| — / `onCalendar` | `*-*-* 05..11:00,30:00` | when the timer fires |
+| — / `onCalendar` | `*-*-* *:00,30:00` | when the timer fires |
 
 Bedtime is judged in the UTC offset the watch recorded, so when you travel it
 uses local time where you slept.

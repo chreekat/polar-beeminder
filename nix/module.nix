@@ -50,8 +50,7 @@ in {
 
     onCalendar = mkOption {
       type = types.str;
-      # Every half hour through the morning; the goal deadline is noon.
-      default = "*-*-* 05..11:00,30:00";
+      default = "*-*-* *:00,30:00";
       description = "systemd OnCalendar expression for when to check Polar.";
     };
   };
