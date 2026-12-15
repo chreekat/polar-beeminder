@@ -20,6 +20,8 @@ library
     import:           shared
     hs-source-dirs:   src
     exposed-modules:  PolarBeeminder
+    build-depends:
+        , bytestring
 
 executable polar-beeminder
     import:           shared

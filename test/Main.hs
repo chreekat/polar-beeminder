@@ -48,6 +48,8 @@ main =
                         , comment = "asleep 23:30 (via Polar)"
                         , requestId = "polar20261215"
                         }
+            , testCase "Beeminder's answer to an identical resend is a duplicate, not a refusal" $
+                answer 422 "{\"errors\":\"Duplicate request\"}" @?= Duplicate
             , testCase "recent keeps nights up to the lookback, inclusive" $
                 map (.wakeDate) (recent (fromGregorian 2026 12 15) 3 [onDay 11, onDay 12, onDay 15])
                     @?= [fromGregorian 2026 12 12, fromGregorian 2026 12 15]

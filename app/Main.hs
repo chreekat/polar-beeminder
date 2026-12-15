@@ -113,18 +113,15 @@ postDatapoint cfg dp = do
 -- | How posting one night ended.
 data Outcome
     = Posted
-    | -- | Beeminder already had this exact datapoint
-      Unchanged
+    | Unchanged
     | WouldPost
     | Failed String
 
--- | Read Beeminder's answer to a post. Its docs say an identical resend returns "duplicate datapoint", but not
--- with what status, so that is recognized by the body alone.
 outcome :: Response BL8.ByteString -> Outcome
-outcome resp
-    | "duplicate datapoint" `B8.isInfixOf` BL8.toStrict (getResponseBody resp) = Unchanged
-    | status >= 200 && status < 300 = Posted
-    | otherwise = Failed ("HTTP " ++ show status ++ ": " ++ excerpt resp)
+outcome resp = case answer status (BL8.toStrict (getResponseBody resp)) of
+    Accepted -> Posted
+    Duplicate -> Unchanged
+    Refused -> Failed ("HTTP " ++ show status ++ ": " ++ excerpt resp)
     where
         status = getResponseStatusCode resp
 

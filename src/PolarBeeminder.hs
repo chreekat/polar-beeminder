@@ -9,11 +9,14 @@ module PolarBeeminder
     , Datapoint (..)
     , datapoint
     , recent
+    , Answer (..)
+    , answer
     )
 where
 
 import Data.Aeson (FromJSON (..), Value (..), withObject, (.:))
 import Data.Aeson.Types (Parser)
+import Data.ByteString qualified as B
 import Data.Time
 
 -- | One night of sleep as Polar reports it.
@@ -91,3 +94,23 @@ recent
     -> [Night]
     -> [Night]
 recent today lookback = filter (\n -> diffDays today n.wakeDate <= lookback)
+
+-- | How Beeminder answered a datapoint post.
+data Answer
+    = Accepted
+    | -- | Beeminder already had this exact datapoint, by its request id
+      Duplicate
+    | Refused
+    deriving (Eq, Show)
+
+-- | Classify Beeminder's answer to a datapoint post.
+answer
+    :: Int
+    -- ^ HTTP status
+    -> B.ByteString
+    -- ^ response body
+    -> Answer
+answer status body
+    | status >= 200 && status < 300 = Accepted
+    | status == 422 && "Duplicate request" `B.isInfixOf` body = Duplicate
+    | otherwise = Refused
