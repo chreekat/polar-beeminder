@@ -1,7 +1,7 @@
 {
   description = "Post early nights from Polar sleep data to a Beeminder goal";
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+  inputs.nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
 
   outputs = { self, nixpkgs }:
     let
